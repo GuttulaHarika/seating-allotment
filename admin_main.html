@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal</title>
+    <!-- bootstrap core css -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/style.css" rel="stylesheet" />
+    <!-- responsive style -->
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8fafc;
+        }
+        .main-navbar {
+            width: 100%;
+            background: #1a2e35;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 0.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .main-navbar .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        .main-navbar .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .main-navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+        }
+        .main-navbar .nav-link.active, .main-navbar .nav-link:focus, .main-navbar .nav-link:hover {
+            color: #ffe082 !important;
+        }
+        .main-navbar .user_option .btn {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .admin-main-content {
+            max-width: 900px;
+            margin: 100px auto 0 auto;
+            padding: 2.5rem 2rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+        .admin-main-content h1 {
+            color: #1e293b;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .admin-main-content .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .admin-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem 2rem;
+            background-color: #f8fafc;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #2563eb;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            min-width: 240px;
+            border: 1px solid #e0e7ef;
+        }
+        .admin-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            background-color: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+        .admin-button.danger {
+            color: #e53e3e;
+            border-color: #fed7d7;
+        }
+        .admin-button.danger:hover {
+            background-color: #e53e3e;
+            color: #fff;
+            border-color: #e53e3e;
+        }
+        .admin-button.warning {
+            color: #d97706;
+            border-color: #fef3c7;
+        }
+        .admin-button.warning:hover {
+            background-color: #d97706;
+            color: #fff;
+            border-color: #d97706;
+        }
+        .admin-button i {
+            font-size: 2.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .button-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        .button-description {
+            font-size: 0.95rem;
+            color: #64748b;
+            transition: color 0.3s ease;
+        }
+        .admin-button:hover .button-description {
+            color: #fff;
+        }
+        @media (max-width: 700px) {
+            .admin-main-content {
+                padding: 1.2rem 0.5rem;
+            }
+            .button-container {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index3.html">
+                <img src="images/logo.png" alt="KMCE Logo" />
+                KMCE
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin_main.html">Dashboard</a>
+                    </li>
+                </ul>
+                <div class="user_option ml-3">
+                    <a href="index3.html" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="admin-main-content">
+        <h1>Welcome to Admin Portal</h1>
+        <p class="subtitle">Select your data entry portal below</p>
+        <div class="button-container">
+            <a href="student-dashboard.html" class="admin-button">
+                <i class="fas fa-user-graduate"></i>
+                <span class="button-title">Student Data Entry</span>
+                <span class="button-description">Manage student information and room assignments</span>
+            </a>
+            <a href="teacher-form.html" class="admin-button">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span class="button-title">Teacher Data Entry</span>
+                <span class="button-description">Manage teacher room assignments</span>
+            </a>
+            <a href="room-capacity-management.html" class="admin-button">
+                <i class="fas fa-cog"></i>
+                <span class="button-title">Room Capacity</span>
+                <span class="button-description">Configure maximum students per room</span>
+            </a>
+            <a href="timetable-management.html" class="admin-button">
+                <i class="fas fa-calendar-alt"></i>
+                <span class="button-title">Manage Timetable</span>
+                <span class="button-description">Update exam dates, types and student assignments</span>
+            </a>
+            <a href="teacher-allocation-report.html" class="admin-button">
+                <i class="fas fa-file-pdf"></i>
+                <span class="button-title">Teacher Allocation Report</span>
+                <span class="button-description">Generate PDF report of teacher room assignments</span>
+            </a>
+        </div>
+    </div>
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+</body>
+</html> 

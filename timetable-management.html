@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Timetable Management</title>
+    <!-- bootstrap core css -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/style.css" rel="stylesheet" />
+    <!-- responsive style -->
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+        .main-navbar {
+            width: 100%;
+            background: #1a2e35;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 0.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .main-navbar .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        .main-navbar .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .main-navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+        }
+        .main-navbar .nav-link.active, .main-navbar .nav-link:focus, .main-navbar .nav-link:hover {
+            color: #ffe082 !important;
+        }
+        .main-navbar .user_option .btn {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .timetable-content {
+            max-width: 1000px;
+            margin: 100px auto 40px auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        }
+        .timetable-content h1 {
+            color: #1e293b;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .form-section {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid #e0e7ef;
+        }
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+        }
+        .table-section {
+            margin-top: 2rem;
+        }
+        .table-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+        }
+        .table {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .table thead {
+            background-color: #2563eb;
+            color: white;
+        }
+        .btn-primary {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+        .btn-danger {
+            background-color: #dc2626;
+            border-color: #dc2626;
+        }
+        .btn-danger:hover {
+            background-color: #b91c1c;
+            border-color: #b91c1c;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .alert {
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index3.html">
+                <img src="images/logo.png" alt="KMCE Logo" />
+                KMCE
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin_main.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="timetable-management.html">Timetable</a>
+                    </li>
+                </ul>
+                <div class="user_option ml-3">
+                    <a href="index3.html" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="timetable-content">
+        <h1>Exam Timetable Management</h1>
+        
+        <!-- Alerts -->
+        <div id="successAlert" class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle"></i> <span id="successMessage"></span>
+        </div>
+        <div id="errorAlert" class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorMessage"></span>
+        </div>
+        
+        <!-- Form for adding new exam details -->
+        <div class="form-section">
+            <h2><i class="fas fa-calendar-plus"></i> Add New Exam</h2>
+            <form id="examForm">
+                <input type="hidden" id="examId" value="">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="examDate" class="form-label">Exam Date</label>
+                        <input type="date" class="form-control" id="examDate" name="date" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="examTime" class="form-label">Exam Time</label>
+                        <input type="time" class="form-control" id="examTime" name="time" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="examTitle" class="form-label">Exam Title</label>
+                    <input type="text" class="form-control" id="examTitle" name="title" placeholder="Enter exam title" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="examType" class="form-label">Exam Type</label>
+                        <select class="form-control" id="examType" name="type" required>
+                            <option value="" disabled selected>Select exam type</option>
+                            <option value="Mid Term">Mid Term</option>
+                            <option value="Final">Final</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Practical">Practical</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="examDuration" class="form-label">Duration (minutes)</label>
+                        <input type="number" class="form-control" id="examDuration" name="duration" min="15" placeholder="Enter duration" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="examFor" class="form-label">Exam For</label>
+                        <select class="form-control" id="examFor" name="for" required>
+                            <option value="" disabled selected>Select target students</option>
+                            <option value="All Students">All Students</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="examBranch" class="form-label">Branch</label>
+                        <input type="text" class="form-control" id="examBranch" name="branch" placeholder="Enter branch name or 'All Branches'" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="examNotes" class="form-label">Additional Notes (Optional)</label>
+                    <textarea class="form-control" id="examNotes" name="notes" rows="3" placeholder="Any additional information for students"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Exam
+                </button>
+                <button type="button" id="resetBtn" class="btn btn-secondary ml-2">
+                    <i class="fas fa-undo"></i> Reset Form
+                </button>
+            </form>
+        </div>
+        
+        <!-- Table to display existing exams -->
+        <div class="table-section">
+            <h2><i class="fas fa-list"></i> Scheduled Exams</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Exam Title</th>
+                            <th>Type</th>
+                            <th>For</th>
+                            <th>Branch</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examTable">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script>
+        // JavaScript to handle form submission and table operations
+        document.addEventListener('DOMContentLoaded', function() {
+            const examForm = document.getElementById('examForm');
+            const examTable = document.getElementById('examTable');
+            const resetBtn = document.getElementById('resetBtn');
+            const successAlert = document.getElementById('successAlert');
+            const errorAlert = document.getElementById('errorAlert');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Load exams from database
+            loadExams();
+            
+            // Reset button functionality
+            resetBtn.addEventListener('click', function() {
+                resetForm();
+            });
+            
+            // Event listener for form submission
+            examForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Create form data object
+                const formData = new FormData(examForm);
+                
+                // Determine if we're adding or updating
+                const examId = document.getElementById('examId').value;
+                const url = examId ? 'manage_exams.php?action=update' : 'manage_exams.php?action=add';
+                
+                if (examId) {
+                    formData.append('id', examId);
+                }
+                
+                // Send data to server
+                fetch(url, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    // Check if response is ok before parsing JSON
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        showAlert(successAlert, successMessage, data.message);
+                        resetForm();
+                        loadExams(); // Reload exams from server
+                    } else {
+                        // Use data.message rather than data.error for consistency
+                        showAlert(errorAlert, errorMessage, data.message || 'An unknown error occurred');
+                    }
+                })
+                .catch(error => {
+                    showAlert(errorAlert, errorMessage, 'An error occurred: ' + error);
+                });
+            });
+            
+            // Event delegation for edit and delete buttons
+            examTable.addEventListener('click', function(e) {
+                if (e.target.classList.contains('delete-btn') || e.target.parentElement.classList.contains('delete-btn')) {
+                    const row = e.target.closest('tr');
+                    const examId = row.dataset.examId;
+                    
+                    if (confirm('Are you sure you want to delete this exam?')) {
+                        const formData = new FormData();
+                        formData.append('id', examId);
+                        
+                        fetch('manage_exams.php?action=delete', {
+                            method: 'POST',
+                            body: formData
+                        })
+                        .then(response => {
+                            // Check if response is ok before parsing JSON
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok');
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data.success) {
+                                showAlert(successAlert, successMessage, data.message);
+                                loadExams(); // Reload exams from server
+                            } else {
+                                // Use data.message rather than data.error for consistency
+                                showAlert(errorAlert, errorMessage, data.message || 'An unknown error occurred');
+                            }
+                        })
+                        .catch(error => {
+                            showAlert(errorAlert, errorMessage, 'An error occurred: ' + error);
+                        });
+                    }
+                }
+                
+                if (e.target.classList.contains('edit-btn') || e.target.parentElement.classList.contains('edit-btn')) {
+                    const row = e.target.closest('tr');
+                    const examId = row.dataset.examId;
+                    
+                    // Populate form with exam data
+                    document.getElementById('examId').value = examId;
+                    document.getElementById('examDate').value = row.dataset.date;
+                    document.getElementById('examTime').value = row.dataset.time;
+                    document.getElementById('examTitle').value = row.dataset.title;
+                    document.getElementById('examType').value = row.dataset.type;
+                    document.getElementById('examDuration').value = row.dataset.duration;
+                    document.getElementById('examFor').value = row.dataset.for;
+                    document.getElementById('examBranch').value = row.dataset.branch;
+                    document.getElementById('examNotes').value = row.dataset.notes || '';
+                    
+                    // Scroll to form
+                    document.querySelector('.form-section').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            // Function to show alert message
+            function showAlert(alertElement, messageElement, message) {
+                messageElement.textContent = message;
+                alertElement.style.display = 'block';
+                
+                // Hide alert after 5 seconds
+                setTimeout(() => {
+                    alertElement.style.display = 'none';
+                }, 5000);
+            }
+            
+            // Function to reset form
+            function resetForm() {
+                examForm.reset();
+                document.getElementById('examId').value = '';
+            }
+            
+            // Function to load exams from server
+            function loadExams() {
+                fetch('manage_exams.php?action=list')
+                .then(response => {
+                    // Check if response is ok before parsing JSON
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(exams => {
+                    // Clear existing table
+                    examTable.innerHTML = '';
+                    
+                    if (exams.length === 0) {
+                        const noDataRow = document.createElement('tr');
+                        noDataRow.innerHTML = `
+                            <td colspan="6" class="text-center py-4">No exams scheduled yet.</td>
+                        `;
+                        examTable.appendChild(noDataRow);
+                        return;
+                    }
+                    
+                    // Add each exam to the table
+                    exams.forEach(exam => {
+                        // Format date and time for display
+                        const examDate = new Date(exam.exam_date + 'T' + exam.exam_time);
+                        const formattedDate = examDate.toLocaleString('en-US', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: 'numeric',
+                            hour12: true
+                        });
+                        
+                        // Format "exam_for" for display
+                        let displayFor = exam.exam_for;
+                        if (exam.exam_for === "1") displayFor = "1st Year";
+                        else if (exam.exam_for === "2") displayFor = "2nd Year";
+                        else if (exam.exam_for === "3") displayFor = "3rd Year";
+                        else if (exam.exam_for === "4") displayFor = "4th Year";
+                        
+                        // Create table row
+                        const newRow = document.createElement('tr');
+                        newRow.dataset.examId = exam.exam_id;
+                        newRow.dataset.date = exam.exam_date;
+                        newRow.dataset.time = exam.exam_time;
+                        newRow.dataset.title = exam.title;
+                        newRow.dataset.type = exam.type;
+                        newRow.dataset.duration = exam.duration;
+                        newRow.dataset.for = exam.exam_for;
+                        newRow.dataset.branch = exam.branch;
+                        newRow.dataset.notes = exam.notes;
+                        
+                        newRow.innerHTML = `
+                            <td>${formattedDate}</td>
+                            <td>${exam.title}</td>
+                            <td>${exam.type}</td>
+                            <td>${displayFor}</td>
+                            <td>${exam.branch}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-sm btn-primary edit-btn"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-danger delete-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        `;
+                        
+                        examTable.appendChild(newRow);
+                    });
+                })
+                .catch(error => {
+                    showAlert(errorAlert, errorMessage, 'Error loading exams: ' + error);
+                });
+            }
+        });
+    </script>
+</body>
+</html> 

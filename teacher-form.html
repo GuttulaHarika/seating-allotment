@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Room Allotment</title>
+    <!-- bootstrap core css -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/style.css" rel="stylesheet" />
+    <!-- responsive style -->
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8fafc;
+        }
+        .main-navbar {
+            width: 100%;
+            background: #1a2e35;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 0.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .main-navbar .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        .main-navbar .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .main-navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+        }
+        .main-navbar .nav-link.active, .main-navbar .nav-link:focus, .main-navbar .nav-link:hover {
+            color: #ffe082 !important;
+        }
+        .main-navbar .user_option .btn {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f6f8fd 0%, #f1f4f9 100%);
+            padding-top: 90px;
+        }
+
+        .room-form {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .form-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .form-header h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .form-header i {
+            font-size: 2rem;
+        }
+
+        .form-section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-primary);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .room-form {
+                padding: 1.5rem;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index3.html">
+                <img src="images/logo.png" alt="KMCE Logo" />
+                KMCE
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin_main.html">Dashboard</a>
+                    </li>
+                </ul>
+                <div class="user_option ml-3">
+                    <a href="index3.html" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="page-container">
+        <div class="room-form">
+            <div class="form-header">
+                <h2><i class="fas fa-chalkboard-teacher"></i> Teacher Room Allotment</h2>
+                <p class="form-subtitle">Fill in the teacher details for room assignment</p>
+            </div>
+            
+            <form id="teacherAllotmentForm" class="allotment-form" method="POST" action="teacher_entry.php">
+                <div class="form-section">
+                    <h3>Teacher Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="teacherName">Teacher Name</label>
+                            <input type="text" id="teacherName" name="teacherName" required placeholder="Enter teacher name">
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherId">Teacher User ID</label>
+                            <input type="text" id="teacherId" name="teacherId" required placeholder="Enter teacher ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="floor">Floor</label>
+                            <select id="floor" name="floor" required onchange="updateRoomOptions()">
+                                <option value="">Select Floor</option>
+                                <option value="first">First Floor</option>
+                                <option value="second">Second Floor</option>
+                                <option value="fs">FS</option>
+                                <option value="sh">SH</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roomNumber">Room Number</label>
+                            <select id="roomNumber" name="roomNumber" required>
+                                <option value="">Select Room</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Assign Room
+                    </button>
+                    <button type="reset" class="btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-undo"></i> Reset Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Function to update room options based on selected floor
+        function updateRoomOptions() {
+            const floorSelect = document.getElementById('floor');
+            const roomSelect = document.getElementById('roomNumber');
+            const selectedFloor = floorSelect.value;
+
+            // Clear current options
+            roomSelect.innerHTML = '<option value="">Select Room</option>';
+
+            // Add rooms based on floor
+            if (selectedFloor) {
+                let rooms = [];
+                switch(selectedFloor) {
+                    case 'first':
+						rooms = ['FF101', 'FF102', 'FF103', 'FF104'];
+						break;
+                    case 'second':
+                        rooms = ['SF201', 'SF202', 'SF203', 'SF204'];
+                        break;
+                    case 'fs':
+                        rooms = ['1', '2', '3', '4'];
+                        break;
+                    case 'sh':
+                        rooms = ['1'];
+                        break;
+                }
+
+                // Add room options with proper prefix
+                rooms.forEach(room => {
+                    const option = document.createElement('option');
+                    let displayText = room;
+                    if (selectedFloor === 'fs') {
+                        displayText = 'FS' + room;
+                    } else if (selectedFloor === 'sh') {
+                        displayText = 'SH' + room;
+                    }
+                    option.value = displayText.toUpperCase();
+                    option.textContent = displayText;
+                    roomSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Function to reset the form
+        function resetForm() {
+            const form = document.getElementById('teacherAllotmentForm');
+            form.reset();
+            updateRoomOptions(); // Reset room options
+        }
+
+        // Add event listener when the document is loaded
+        /*document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('teacherAllotmentForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Here you would typically send the form data to a server
+                alert('Teacher room assignment saved successfully!');
+            });
+        });*/
+    </script>
+</body>
+</html> 

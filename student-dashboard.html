@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <!-- bootstrap core css -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/style.css" rel="stylesheet" />
+    <!-- responsive style -->
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8fafc;
+        }
+        .main-navbar {
+            width: 100%;
+            background: #1a2e35;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 0.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .main-navbar .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        .main-navbar .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .main-navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+        }
+        .main-navbar .nav-link.active, .main-navbar .nav-link:focus, .main-navbar .nav-link:hover {
+            color: #ffe082 !important;
+        }
+        .main-navbar .user_option .btn {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 64px; /* Height of navbar */
+        }
+        .sidebar {
+            width: 260px;
+            background: #1a2e35;
+            color: #fff;
+            min-height: calc(100vh - 64px);
+            padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+            box-shadow: 2px 0 12px rgba(37,99,235,0.08);
+            border-top-right-radius: 18px;
+            border-bottom-right-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .sidebar-header {
+            margin-bottom: 1.5rem;
+        }
+        .sidebar-header h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #fff;
+            margin: 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1.5px solid rgba(255,255,255,0.12);
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .menu-item > a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 0.85rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 1.08rem;
+            letter-spacing: 0.01em;
+            transition: background 0.18s, color 0.18s;
+        }
+        .menu-item > a:hover, .menu-item.active > a {
+            background: #1d4ed8;
+            color: #ffe082;
+        }
+        .submenu {
+            list-style: none;
+            padding-left: 1.2rem;
+            margin-top: 0.2rem;
+            display: none;
+        }
+        .menu-item.active .submenu {
+            display: block;
+        }
+        .submenu li a {
+            color: #e0e7ef;
+            font-size: 0.99rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.2rem;
+            display: block;
+            transition: background 0.18s, color 0.18s;
+        }
+        .submenu li a:hover {
+            background: #2563eb;
+            color: #ffe082;
+        }
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 2rem;
+            background: #f8fafc;
+        }
+        .content-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .content-header p {
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+        .welcome-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 2rem;
+            text-align: center;
+            color: #1e293b;
+        }
+        .welcome-card i {
+            font-size: 2rem;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+        @media (max-width: 900px) {
+            .dashboard-container { flex-direction: column; }
+            .sidebar { width: 100%; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index3.html">
+                <img src="images/logo.png" alt="KMCE Logo" />
+                KMCE
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin_main.html">Dashboard</a>
+                    </li>
+                </ul>
+                <div class="user_option ml-3">
+                    <a href="index3.html" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Dashboard Layout -->
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-school me-2"></i> Navigation</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="#" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-building me-2"></i> First Floor
+                        <i class="fas fa-chevron-down ms-auto submenu-arrow"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" onclick="loadRoomForm('First Floor', 'FF101')"><i class="fas fa-door-open me-2"></i> Room FF101</a></li>
+                        <li><a href="#" onclick="loadRoomForm('First Floor', 'FF102')"><i class="fas fa-door-open me-2"></i> Room FF102</a></li>
+                        <li><a href="#" onclick="loadRoomForm('First Floor', 'FF103')"><i class="fas fa-door-open me-2"></i> Room FF103</a></li>
+                        <li><a href="#" onclick="loadRoomForm('First Floor', 'FF104')"><i class="fas fa-door-open me-2"></i> Room FF104</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-building me-2"></i> Second Floor
+                        <i class="fas fa-chevron-down ms-auto submenu-arrow"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" onclick="loadRoomForm('Second Floor', 'SF201')"><i class="fas fa-door-open me-2"></i> Room SF201</a></li>
+                        <li><a href="#" onclick="loadRoomForm('Second Floor', 'SF202')"><i class="fas fa-door-open me-2"></i> Room SF202</a></li>
+                        <li><a href="#" onclick="loadRoomForm('Second Floor', 'SF203')"><i class="fas fa-door-open me-2"></i> Room SF203</a></li>
+                        <li><a href="#" onclick="loadRoomForm('Second Floor', 'SF204')"><i class="fas fa-door-open me-2"></i> Room SF204</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-laptop-code me-2"></i> FS
+                        <i class="fas fa-chevron-down ms-auto submenu-arrow"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" onclick="loadRoomForm('FS', 'FS1')"><i class="fas fa-desktop me-2"></i> FS1</a></li>
+                        <li><a href="#" onclick="loadRoomForm('FS', 'FS2')"><i class="fas fa-desktop me-2"></i> FS2</a></li>
+                        <li><a href="#" onclick="loadRoomForm('FS', 'FS3')"><i class="fas fa-desktop me-2"></i> FS3</a></li>
+                        <li><a href="#" onclick="loadRoomForm('FS', 'FS4')"><i class="fas fa-desktop me-2"></i> FS4</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <a href="#" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-tools me-2"></i> SH
+                        <i class="fas fa-chevron-down ms-auto submenu-arrow"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#" onclick="loadRoomForm('SH', 'SH1')"><i class="fas fa-wrench me-2"></i> SH1</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Student Dashboard</h1>
+                <p>Select a room from the sidebar to view and manage student information.</p>
+            </div>
+            <div id="content-body" class="content-body">
+                <div class="welcome-card">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Please select a room from the sidebar to get started with data entry.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <!-- Add jsPDF and html2canvas libraries for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Add our PDF generator script -->
+    <script src="js/pdf-generator.js"></script>
+    <script>
+        function toggleSubmenu(element) {
+            const menuItem = element.parentElement;
+            const wasActive = menuItem.classList.contains('active');
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+                const arrow = item.querySelector('.submenu-arrow');
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            });
+            if (!wasActive) {
+                menuItem.classList.add('active');
+                const arrow = element.querySelector('.submenu-arrow');
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+            }
+        }
+        async function loadRoomForm(section, roomNumber) {
+            const contentBody = document.getElementById('content-body');
+            try {
+                // First fetch room capacity
+                const capacityResponse = await fetch('get_room_capacity.php?room=' + roomNumber);
+                const capacityData = await capacityResponse.json();
+                
+                if (!capacityData.success) {
+                    throw new Error(capacityData.message);
+                }
+
+                // Then load the room form
+                const response = await fetch('room-form.html');
+                const html = await response.text();
+                contentBody.innerHTML = html;
+
+                // Update room title and form data
+                const roomTitle = document.getElementById('room-title');
+                if (roomTitle) {
+                    roomTitle.textContent = `${section} - Room ${roomNumber}`;
+                }
+
+                // Update capacity display
+                const capacityFill = document.getElementById('capacityFill');
+                const currentCapacity = document.getElementById('currentCapacity');
+                const totalCapacity = document.getElementById('totalCapacity');
+                const capacityWarning = document.getElementById('capacityWarning');
+                const submitBtn = document.getElementById('submitBtn');
+
+                if (capacityFill && currentCapacity && totalCapacity) {
+                    const percentage = (capacityData.current_students / capacityData.student_capacity) * 100;
+                    capacityFill.style.width = percentage + '%';
+                    currentCapacity.textContent = `Current Students: ${capacityData.current_students}`;
+                    totalCapacity.textContent = `Maximum Students: ${capacityData.student_capacity}`;
+
+                    if (capacityData.current_students >= capacityData.student_capacity) {
+                        capacityWarning.style.display = 'block';
+                        submitBtn.disabled = true;
+                        submitBtn.title = 'Room has reached maximum student capacity';
+                    }
+                }
+
+                // Add room number to form
+                const form = document.getElementById('allotmentForm');
+                if (form) {
+                    const roomInput = document.createElement('input');
+                    roomInput.type = 'hidden';
+                    roomInput.name = 'roomNumber';
+                    roomInput.value = roomNumber;
+                    form.appendChild(roomInput);
+
+                    form.onsubmit = async function(e) {
+                        e.preventDefault();
+                        try {
+                            const formData = new FormData(form);
+                            const response = await fetch('student_entry.php', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            
+                            const result = await response.json();
+                            if (result.success) {
+                                alert('Student room assignment saved successfully!');
+                                // Refresh capacity display
+                                const newCapacityResponse = await fetch('get_room_capacity.php?room=' + roomNumber);
+                                const newCapacityData = await newCapacityResponse.json();
+                                if (newCapacityData.success) {
+                                    const percentage = (newCapacityData.current_students / newCapacityData.student_capacity) * 100;
+                                    capacityFill.style.width = percentage + '%';
+                                    currentCapacity.textContent = `Current Students: ${newCapacityData.current_students}`;
+                                    totalCapacity.textContent = `Maximum Students: ${newCapacityData.student_capacity}`;
+
+                                    if (newCapacityData.current_students >= newCapacityData.student_capacity) {
+                                        capacityWarning.style.display = 'block';
+                                        submitBtn.disabled = true;
+                                        submitBtn.title = 'Room has reached maximum student capacity';
+                                    }
+                                }
+                                form.reset();
+                            } else {
+                                alert(result.message || 'Error assigning room');
+                            }
+                        } catch (error) {
+                            console.error('Error:', error);
+                            alert('An error occurred while saving the assignment');
+                        }
+                    };
+                }
+            } catch (error) {
+                console.error('Error loading room form:', error);
+                contentBody.innerHTML = `
+                    <div class="welcome-card error">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>Error loading the room form. Please try again.</p>
+                    </div>
+                `;
+            }
+        }
+        // Activate the first menu item by default
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstMenu = document.querySelector('.menu-item');
+            if (firstMenu) {
+                firstMenu.classList.add('active');
+                const arrow = firstMenu.querySelector('.submenu-arrow');
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+            }
+        });
+    </script>
+</body>
+</html> 

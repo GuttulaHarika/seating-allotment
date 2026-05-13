@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>KMCE - Reset Allocations</title>
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <style>
+    .reset-section {
+      padding: 50px 0;
+      background-color: #f8f9fa;
+      min-height: calc(100vh - 80px);
+    }
+    .reset-card {
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      padding: 30px;
+      background-color: white;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .btn-reset {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+    .btn-reset:hover {
+      background-color: #c82333;
+      color: white;
+    }
+    .header-subtitle {
+      color: #6c757d;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+    .reset-option {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+    }
+    .reset-option:hover {
+      background-color: #f8f9fa;
+    }
+    .error-details {
+      max-height: 200px;
+      overflow-y: auto;
+      background: #f8f9fa;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #dee2e6;
+      margin-top: 10px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .fallback-option {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f8f9fa;
+      border-radius: 5px;
+      display: none;
+    }
+    .force-delete {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px dashed #dee2e6;
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <!-- header section starts -->
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index3.html">
+            <img src="images/logo.png" alt="" />
+            <span>KMCE</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" 
+                  aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index3.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="admin_main.html">Admin Panel</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="logout.php">Logout</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+  <!-- Reset Section -->
+  <section class="reset-section">
+    <div class="container">
+      <div class="reset-card">
+        <h2 class="text-center mb-2">Reset Room Allocations</h2>
+        <p class="text-center header-subtitle">Clear room allocations for students and teachers</p>
+        
+        <div class="row">
+          <div class="col-md-12">
+            <div class="alert alert-warning">
+              <p><i class="fas fa-exclamation-triangle mr-2"></i> <strong>Warning:</strong> Resetting allocations will remove all room assignments. This action cannot be undone.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div id="reset-options">
+          <div class="reset-option">
+            <input type="radio" id="reset-students" name="reset-type" value="students">
+            <label for="reset-students"><strong>Reset Student Allocations Only</strong></label>
+            <p class="text-muted ml-4">This will remove all room assignments for students while keeping teacher room assignments.</p>
+          </div>
+          
+          <div class="reset-option">
+            <input type="radio" id="reset-teachers" name="reset-type" value="teachers">
+            <label for="reset-teachers"><strong>Reset Teacher Allocations Only</strong></label>
+            <p class="text-muted ml-4">This will remove all room assignments for teachers while keeping student room assignments.</p>
+          </div>
+          
+          <div class="reset-option">
+            <input type="radio" id="reset-all" name="reset-type" value="all">
+            <label for="reset-all"><strong>Reset All Allocations</strong></label>
+            <p class="text-muted ml-4">This will remove all room assignments for both students and teachers.</p>
+          </div>
+        </div>
+        
+        <div class="text-center mt-4">
+          <button id="resetBtn" class="btn btn-reset" onclick="resetAllocations()">
+            <i class="fas fa-trash-alt mr-2"></i> Reset Allocations
+          </button>
+          <div class="mt-2">
+            <a href="check_tables.php" target="_blank" class="text-muted"><small>Check database structure</small></a>
+          </div>
+        </div>
+        
+        <div id="result-message" class="mt-4"></div>
+        <div id="error-details" class="error-details mt-2" style="display: none;"></div>
+        
+        <!-- Fallback option when foreign key constraint fails -->
+        <div id="fallback-option" class="fallback-option">
+          <h5>Alternative Reset Method</h5>
+          <p>If you're seeing foreign key constraint errors, try the alternative reset method that sets rooms to a default value instead of NULL:</p>
+          <button id="fallbackResetBtn" class="btn btn-warning" onclick="resetAllocationsAlt()">
+            <i class="fas fa-sync mr-2"></i> Try Alternative Reset
+          </button>
+        </div>
+
+        <!-- Force delete option for persistent data issues -->
+        <div class="force-delete">
+          <h5 class="text-danger">Force Delete Student Assignments</h5>
+          <p>If student assignment data persists after normal reset, use this option:</p>
+          <a href="force_delete_assignments.php" class="btn btn-danger">
+            <i class="fas fa-bomb mr-2"></i> Force Delete All Student Assignments
+          </a>
+          <p class="mt-2 small text-muted">This will directly delete all student assignment records from the database and show detailed information.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Required scripts -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  
+  <script>
+    function resetAllocations() {
+      // Get selected reset type
+      const resetType = document.querySelector('input[name="reset-type"]:checked');
+      
+      if (!resetType) {
+        document.getElementById('result-message').innerHTML = 
+          '<div class="alert alert-danger">Please select a reset option.</div>';
+        return;
+      }
+      
+      // Confirm action
+      if (!confirm('Are you sure you want to reset the allocations? This action cannot be undone.')) {
+        return;
+      }
+      
+      // Show loading message
+      document.getElementById('result-message').innerHTML = 
+        '<div class="alert alert-info">Processing... Please wait.</div>';
+      document.getElementById('error-details').style.display = 'none';
+      document.getElementById('resetBtn').disabled = true;
+      document.getElementById('fallback-option').style.display = 'none';
+      
+      // Send AJAX request with detailed error handling
+      $.ajax({
+        url: 'reset_allocations.php',
+        type: 'POST',
+        dataType: 'json',
+        data: {
+          reset_type: resetType.value
+        },
+        success: function(response) {
+          document.getElementById('resetBtn').disabled = false;
+          
+          if (response.success) {
+            document.getElementById('result-message').innerHTML = 
+              '<div class="alert alert-success">' + response.message + '</div>';
+          } else {
+            let errorMsg = response.message || 'An unknown error occurred';
+            document.getElementById('result-message').innerHTML = 
+              '<div class="alert alert-danger">Error: ' + errorMsg + '</div>';
+            
+            // Show fallback option if it's a foreign key constraint error
+            if (errorMsg.includes('foreign key constraint')) {
+              document.getElementById('fallback-option').style.display = 'block';
+            }
+            
+            // Display detailed error information for debugging
+            if (response.error_details || response.debug_info) {
+              let details = '';
+              if (response.debug_info) details += 'Debug Info: ' + response.debug_info + '<br>';
+              if (response.error_details) details += 'Error Details: <pre>' + response.error_details + '</pre>';
+              
+              document.getElementById('error-details').innerHTML = details;
+              document.getElementById('error-details').style.display = 'block';
+            }
+          }
+        },
+        error: function(xhr, status, error) {
+          document.getElementById('resetBtn').disabled = false;
+          
+          // Try to parse response to get detailed error
+          let errorMsg = 'An error occurred while processing your request.';
+          let errorDetails = '';
+          
+          try {
+            const response = JSON.parse(xhr.responseText);
+            if (response && response.message) {
+              errorMsg = response.message;
+              // Show fallback option if it's a foreign key constraint error
+              if (errorMsg.includes('foreign key constraint')) {
+                document.getElementById('fallback-option').style.display = 'block';
+              }
+            }
+            errorDetails = 'Status: ' + status + '<br>Error: ' + error + '<br>Response: ' + xhr.responseText;
+          } catch (e) {
+            errorDetails = 'Status: ' + status + '<br>Error: ' + error + '<br>Response Text: ' + xhr.responseText;
+            // Show fallback option if there's any error
+            document.getElementById('fallback-option').style.display = 'block';
+          }
+          
+          document.getElementById('result-message').innerHTML = 
+            '<div class="alert alert-danger">' + errorMsg + '</div>';
+          
+          document.getElementById('error-details').innerHTML = errorDetails;
+          document.getElementById('error-details').style.display = 'block';
+          
+          // Log error to console for debugging
+          console.error('AJAX error:', xhr, status, error);
+        }
+      });
+    }
+    
+    function resetAllocationsAlt() {
+      // Get selected reset type
+      const resetType = document.querySelector('input[name="reset-type"]:checked');
+      
+      if (!resetType) {
+        document.getElementById('result-message').innerHTML = 
+          '<div class="alert alert-danger">Please select a reset option.</div>';
+        return;
+      }
+      
+      // Confirm action
+      if (!confirm('Are you sure you want to reset the allocations using the alternative method? This will set all allocations to a default empty room.')) {
+        return;
+      }
+      
+      // Show loading message
+      document.getElementById('result-message').innerHTML = 
+        '<div class="alert alert-info">Processing using alternative method... Please wait.</div>';
+      document.getElementById('error-details').style.display = 'none';
+      document.getElementById('fallbackResetBtn').disabled = true;
+      
+      // Send AJAX request to alternative reset script
+      $.ajax({
+        url: 'reset_allocations_alt.php',
+        type: 'POST',
+        dataType: 'json',
+        data: {
+          reset_type: resetType.value
+        },
+        success: function(response) {
+          document.getElementById('fallbackResetBtn').disabled = false;
+          
+          if (response.success) {
+            document.getElementById('result-message').innerHTML = 
+              '<div class="alert alert-success">' + response.message + '</div>';
+            document.getElementById('fallback-option').style.display = 'none';
+          } else {
+            let errorMsg = response.message || 'An unknown error occurred';
+            document.getElementById('result-message').innerHTML = 
+              '<div class="alert alert-danger">Error: ' + errorMsg + '</div>';
+            
+            // Display detailed error information for debugging
+            if (response.error_details || response.debug_info) {
+              let details = '';
+              if (response.debug_info) details += 'Debug Info: ' + response.debug_info + '<br>';
+              if (response.error_details) details += 'Error Details: <pre>' + response.error_details + '</pre>';
+              
+              document.getElementById('error-details').innerHTML = details;
+              document.getElementById('error-details').style.display = 'block';
+            }
+          }
+        },
+        error: function(xhr, status, error) {
+          document.getElementById('fallbackResetBtn').disabled = false;
+          
+          let errorMsg = 'An error occurred while processing your request.';
+          let errorDetails = '';
+          
+          try {
+            const response = JSON.parse(xhr.responseText);
+            if (response && response.message) {
+              errorMsg = response.message;
+            }
+            errorDetails = 'Status: ' + status + '<br>Error: ' + error + '<br>Response: ' + xhr.responseText;
+          } catch (e) {
+            errorDetails = 'Status: ' + status + '<br>Error: ' + error + '<br>Response Text: ' + xhr.responseText;
+          }
+          
+          document.getElementById('result-message').innerHTML = 
+            '<div class="alert alert-danger">' + errorMsg + '</div>';
+          
+          document.getElementById('error-details').innerHTML = errorDetails;
+          document.getElementById('error-details').style.display = 'block';
+          
+          console.error('AJAX error:', xhr, status, error);
+        }
+      });
+    }
+  </script>
+</body>
+</html> 

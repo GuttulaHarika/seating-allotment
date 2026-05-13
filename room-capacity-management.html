@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Capacity Management</title>
+    <!-- bootstrap core css -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/style.css" rel="stylesheet" />
+    <!-- responsive style -->
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8fafc;
+        }
+        .main-navbar {
+            width: 100%;
+            background: #1a2e35;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 0.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .main-navbar .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        .main-navbar .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .main-navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+        }
+        .main-navbar .nav-link.active, .main-navbar .nav-link:focus, .main-navbar .nav-link:hover {
+            color: #ffe082 !important;
+        }
+        .main-navbar .user_option .btn {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .page-container {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f6f8fd 0%, #f1f4f9 100%);
+        }
+        .capacity-manager {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .section-title {
+            color: #1e293b;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .room-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .room-card h3 {
+            color: #2563eb;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .room-info {
+            margin-bottom: 1rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+        .capacity-form {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        .update-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .update-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .update-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .success-message {
+            color: #059669;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        .error-message {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        .new-room-form {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .new-room-form h2 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        select.form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        select.form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        .create-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .create-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index3.html">
+                <img src="images/logo.png" alt="KMCE Logo" />
+                KMCE
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin_main.html">Dashboard</a>
+                    </li>
+                </ul>
+                <div class="user_option ml-3">
+                    <a href="index3.html" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="capacity-manager">
+            <h1 class="section-title">
+                <i class="fas fa-cog"></i>
+                Room Capacity Management
+            </h1>
+            <div id="roomsContainer">
+                <!-- Rooms will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to load room data
+        async function loadRooms() {
+            try {
+                const response = await fetch('get_all_rooms.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const roomsContainer = document.getElementById('roomsContainer');
+                    const rooms = data.rooms;
+                    
+                    // Group rooms by floor
+                    const floorGroups = {
+                        'first': { title: 'First Floor', rooms: [] },
+                        'second': { title: 'Second Floor', rooms: [] },
+                        'fs': { title: 'FS Labs', rooms: [] },
+                        'sh': { title: 'Special Halls', rooms: [] }
+                    };
+                    
+                    rooms.forEach(room => {
+                        if (floorGroups[room.floor]) {
+                            floorGroups[room.floor].rooms.push(room);
+                        }
+                    });
+                    
+                    // Generate HTML for each floor
+                    let html = '';
+                    for (const [floor, group] of Object.entries(floorGroups)) {
+                        if (group.rooms.length > 0) {
+                            html += `
+                                <h2 class="section-title">
+                                    <i class="fas fa-building"></i>
+                                    ${group.title}
+                                </h2>
+                                <div class="rooms-grid">
+                            `;
+                            
+                            group.rooms.forEach(room => {
+                                html += `
+                                    <div class="room-card">
+                                        <h3>
+                                            <i class="fas fa-door-open"></i>
+                                            Room ${room.room_number.toUpperCase()}
+                                        </h3>
+                                        <div class="room-info">
+                                            Current Students: <strong>${room.current_students}</strong>
+                                        </div>
+                                        <form class="capacity-form" onsubmit="updateCapacity(event, '${room.room_number}')">
+                                            <div class="form-group">
+                                                <label for="capacity-${room.room_number}">Maximum Students</label>
+                                                <input 
+                                                    type="number" 
+                                                    id="capacity-${room.room_number}" 
+                                                    value="${room.student_capacity}"
+                                                    min="${room.current_students}"
+                                                    required
+                                                >
+                                            </div>
+                                            <button type="submit" class="update-btn">
+                                                <i class="fas fa-save"></i>
+                                                Update
+                                            </button>
+                                        </form>
+                                        <div class="success-message" id="success-${room.room_number}">
+                                            <i class="fas fa-check-circle"></i>
+                                            Capacity updated successfully
+                                        </div>
+                                        <div class="error-message" id="error-${room.room_number}">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                            
+                            html += '</div>';
+                        }
+                    }
+                    
+                    roomsContainer.innerHTML = html;
+                }
+            } catch (error) {
+                console.error('Error loading rooms:', error);
+            }
+        }
+
+        // Function to update room capacity
+        async function updateCapacity(event, roomNumber) {
+            event.preventDefault();
+            
+            const input = document.getElementById(`capacity-${roomNumber}`);
+            const successMsg = document.getElementById(`success-${roomNumber}`);
+            const errorMsg = document.getElementById(`error-${roomNumber}`);
+            const newCapacity = parseInt(input.value);
+            
+            try {
+                const response = await fetch('update_room_capacity.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        room_number: roomNumber,
+                        student_capacity: newCapacity
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    successMsg.style.display = 'block';
+                    errorMsg.style.display = 'none';
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 3000);
+                } else {
+                    errorMsg.querySelector('span').textContent = data.message;
+                    errorMsg.style.display = 'block';
+                    successMsg.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error updating capacity:', error);
+                errorMsg.querySelector('span').textContent = 'An error occurred while updating capacity';
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+            }
+        }
+
+        // Function to create new room
+        async function createRoom(event) {
+            event.preventDefault();
+            
+            const roomNumber = document.getElementById('new-room-number').value;
+            const floor = document.getElementById('new-room-floor').value;
+            const capacity = parseInt(document.getElementById('new-room-capacity').value);
+            
+            const successMsg = document.getElementById('create-success');
+            const errorMsg = document.getElementById('create-error');
+            
+            try {
+                const response = await fetch('create_room.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        room_number: roomNumber,
+                        floor: floor,
+                        student_capacity: capacity
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    successMsg.style.display = 'block';
+                    errorMsg.style.display = 'none';
+                    document.getElementById('newRoomForm').reset();
+                    // Reload rooms list
+                    loadRooms();
+                    // Hide success message after 3 seconds
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 3000);
+                } else {
+                    errorMsg.querySelector('span').textContent = data.message;
+                    errorMsg.style.display = 'block';
+                    successMsg.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error creating room:', error);
+                errorMsg.querySelector('span').textContent = 'An error occurred while creating the room';
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+            }
+        }
+
+        // Load rooms when page loads
+        document.addEventListener('DOMContentLoaded', loadRooms);
+    </script>
+</body>
+</html> 

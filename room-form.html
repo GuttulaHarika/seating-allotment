@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Room Allotment</title>
+    <!-- bootstrap core css -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/style.css" rel="stylesheet" />
+    <!-- responsive style -->
+    <link href="css/responsive.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8fafc;
+        }
+        .main-navbar {
+            width: 100%;
+            background: #1a2e35;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 0.5rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .main-navbar .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        .main-navbar .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .main-navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+        }
+        .main-navbar .nav-link.active, .main-navbar .nav-link:focus, .main-navbar .nav-link:hover {
+            color: #ffe082 !important;
+        }
+        .main-navbar .user_option .btn {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f6f8fd 0%, #f1f4f9 100%);
+            padding-top: 90px;
+        }
+        .room-form {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .form-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #2563eb;
+            border-radius: 2px;
+        }
+        .form-header h2 {
+            color: #2563eb;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .form-header i {
+            font-size: 2rem;
+        }
+        .form-section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .form-section h3 {
+            color: #1e293b;
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn-primary,
+        .btn-secondary {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .btn-secondary {
+            background: white;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+        }
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .room-form {
+                padding: 1.5rem;
+            }
+            .form-section {
+                padding: 1.5rem;
+            }
+            .form-actions {
+                flex-direction: column;
+            }
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        .capacity-info {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .capacity-info h3 {
+            color: #1e293b;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .capacity-meter {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .capacity-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .capacity-text {
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .capacity-warning {
+            color: #ef4444;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .generate-pdf {
+            margin-top: 1rem;
+            text-align: right;
+        }
+        
+        .generate-pdf button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .generate-pdf button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navbar -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index3.html">
+                <img src="images/logo.png" alt="KMCE Logo" />
+                KMCE
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="admin_main.html">Dashboard</a>
+                    </li>
+                </ul>
+                <div class="user_option ml-3">
+                    <a href="index3.html" class="btn btn-outline-light">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="page-container">
+        <div class="room-form">
+            <div class="form-header">
+                <h2><i class="fas fa-user-graduate"></i> Student Room Allotment</h2>
+                <p class="form-subtitle">Fill in the student details for room assignment</p>
+            </div>
+            
+            <!-- Room Capacity Information -->
+            <div class="capacity-info">
+                <h3>
+                    <i class="fas fa-users"></i>
+                    Student Capacity Status
+                </h3>
+                <div class="capacity-meter">
+                    <div class="capacity-fill" id="capacityFill"></div>
+                </div>
+                <div class="capacity-text">
+                    <span id="currentCapacity">Current Students: 0</span>
+                    <span id="totalCapacity">Maximum Students: 60</span>
+                </div>
+                <div class="capacity-warning" id="capacityWarning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Room has reached maximum student capacity
+                </div>
+                <div class="generate-pdf">
+                    <button type="button" id="generatePdfBtn" class="btn-secondary" onclick="generatePdf()">
+                        <i class="fas fa-file-pdf"></i> Generate Student Allocation PDF
+                    </button>
+                </div>
+            </div>
+            
+            <form id="allotmentForm" class="allotment-form">
+                <div class="form-section">
+                    <h3>Student Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <input type="text" id="studentId" name="studentId" required placeholder="Enter student ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="class">Class</label>
+                            <select id="class" name="class" required>
+                                <option value="">Select Class</option>
+                                <option value="cse">CSE</option>
+                                <option value="csc">CSC</option>
+                                <option value="aiml">AIML</option>
+                                <option value="csd">CSD</option>
+                                <option value="ece">ECE</option>
+                                <option value="mech">MECH</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year of Study</label>
+                            <select id="year" name="year" required onchange="updateSemesterOptions()">
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="semester">Current Semester</label>
+                            <select id="semester" name="semester" required>
+                                <option value="">Select Semester</option>
+								<option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <i class="fas fa-save"></i> Assign Room
+                    </button>
+                    <button type="reset" class="btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-undo"></i> Reset Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <!-- Add jsPDF and html2canvas libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Add our PDF generator script -->
+    <script src="js/pdf-generator.js"></script>
+
+    <script>
+        // Function to update semester options based on selected year
+        function updateSemesterOptions() {
+            const yearSelect = document.getElementById('year');
+            const semesterSelect = document.getElementById('semester');
+            const selectedYear = parseInt(yearSelect.value);
+
+            // Clear and set default option
+            semesterSelect.innerHTML = '<option value="">Select Semester</option>';
+
+            // Add semester options based on year
+            if (selectedYear) {
+                const firstSem = (selectedYear * 2) - 1;
+                const secondSem = selectedYear * 2;
+                
+                // Create and append first semester option
+                const option1 = document.createElement('option');
+                option1.value = firstSem;
+                option1.textContent = firstSem;
+                semesterSelect.appendChild(option1);
+
+                // Create and append second semester option
+                const option2 = document.createElement('option');
+                option2.value = secondSem;
+                option2.textContent = secondSem;
+                semesterSelect.appendChild(option2);
+            }
+        }
+
+        // Function to update capacity display
+        function updateCapacityDisplay(current, total) {
+            const capacityFill = document.getElementById('capacityFill');
+            const currentCapacity = document.getElementById('currentCapacity');
+            const totalCapacity = document.getElementById('totalCapacity');
+            const capacityWarning = document.getElementById('capacityWarning');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            const percentage = (current / total) * 100;
+            capacityFill.style.width = percentage + '%';
+            currentCapacity.textContent = `Current Students: ${current}`;
+            totalCapacity.textContent = `Maximum Students: ${total}`;
+            
+            if (current >= total) {
+                capacityWarning.style.display = 'block';
+                submitBtn.disabled = true;
+                submitBtn.title = 'Room has reached maximum student capacity';
+            } else {
+                capacityWarning.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.title = '';
+            }
+        }
+
+        // Function to fetch room capacity
+        async function fetchRoomCapacity(roomNumber) {
+            try {
+                const response = await fetch('get_room_capacity.php?room=' + roomNumber);
+                const data = await response.json();
+                if (data.success) {
+                    updateCapacityDisplay(data.current_students, data.student_capacity);
+                }
+            } catch (error) {
+                console.error('Error fetching room capacity:', error);
+            }
+        }
+
+        // Function to reset the form
+        function resetForm() {
+            const form = document.getElementById('allotmentForm');
+            form.reset();
+            
+            // Reset semester select to default options
+            /*const semesterSelect = document.getElementById('semester');
+            semesterSelect.innerHTML = `
+                <option value="">Select Semester</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+            `;*/
+        }
+
+        // Function to generate PDF of student allocations using client-side JavaScript
+        async function generatePdf() {
+            try {
+                // Get room number and title
+                const roomInput = document.querySelector('input[name="roomNumber"]');
+                const roomNumber = roomInput ? roomInput.value : '';
+                
+                if (!roomNumber) {
+                    alert('Room number not found. Please try again.');
+                    return;
+                }
+                
+                // Get room title and capacity information
+                const roomTitle = document.getElementById('room-title') ? 
+                    document.getElementById('room-title').textContent : 
+                    `Room ${roomNumber}`;
+                
+                const currentCapacityText = document.getElementById('currentCapacity').textContent;
+                const totalCapacityText = document.getElementById('totalCapacity').textContent;
+                const currentStudents = parseInt(currentCapacityText.replace('Current Students: ', ''));
+                const maxStudents = parseInt(totalCapacityText.replace('Maximum Students: ', ''));
+                
+                // Create a loading indicator
+                const loadingDiv = document.createElement('div');
+                loadingDiv.style.position = 'fixed';
+                loadingDiv.style.top = '0';
+                loadingDiv.style.left = '0';
+                loadingDiv.style.width = '100%';
+                loadingDiv.style.height = '100%';
+                loadingDiv.style.backgroundColor = 'rgba(0,0,0,0.5)';
+                loadingDiv.style.display = 'flex';
+                loadingDiv.style.justifyContent = 'center';
+                loadingDiv.style.alignItems = 'center';
+                loadingDiv.style.zIndex = '9999';
+                loadingDiv.innerHTML = '<div style="background: white; padding: 20px; border-radius: 10px;"><i class="fas fa-spinner fa-spin" style="margin-right: 10px;"></i> Generating PDF...</div>';
+                document.body.appendChild(loadingDiv);
+
+                // Fetch student data for this room
+                try {
+                    const response = await fetch(`get_room_students.php?room=${roomNumber}`);
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        createPdfFromData(roomNumber, roomTitle, currentStudents, maxStudents, data.students);
+                    } else {
+                        throw new Error(data.message || 'Failed to get student data');
+                    }
+                } catch (error) {
+                    console.error('Error fetching student data:', error);
+                    // If API fails, create PDF with a message
+                    createPdfFromData(roomNumber, roomTitle, currentStudents, maxStudents, []);
+                }
+                
+                // Remove loading indicator
+                document.body.removeChild(loadingDiv);
+            } catch (error) {
+                console.error('Error generating PDF:', error);
+                alert('An error occurred while generating the PDF');
+            }
+        }
+        
+        function createPdfFromData(roomNumber, roomTitle, currentStudents, maxStudents, students) {
+            // Initialize jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Set font and colors
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.setTextColor(0, 0, 0);
+            
+            // Add header
+            doc.text('KMCE - Student Room Allocation', doc.internal.pageSize.getWidth() / 2, 20, { align: 'center' });
+            
+            doc.setFontSize(14);
+            doc.text(roomTitle, doc.internal.pageSize.getWidth() / 2, 30, { align: 'center' });
+            
+            // Add date
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(10);
+            const currentDate = new Date().toLocaleString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
+            doc.text(`Generated on: ${currentDate}`, doc.internal.pageSize.getWidth() - 15, 40, { align: 'right' });
+            
+            // Add capacity information
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(11);
+            doc.text(`Room Capacity: ${maxStudents} students`, 15, 55);
+            doc.text(`Current Occupancy: ${currentStudents} students`, 15, 62);
+            
+            // Calculate and show percentage
+            const percentage = Math.round((currentStudents / maxStudents) * 100);
+            doc.text(`Occupancy Rate: ${percentage}%`, 15, 69);
+            
+            // Create table for students
+            const headers = ['S.No', 'Student ID', 'Class', 'Year', 'Semester'];
+            let tableY = 85;
+            
+            // Define column widths
+            const colWidths = [10, 40, 30, 40, 40];
+            const tableWidth = colWidths.reduce((a, b) => a + b, 0);
+            const margin = 15;
+            const startX = (doc.internal.pageSize.getWidth() - tableWidth) / 2;
+            
+            // Draw table headers
+            doc.setFillColor(41, 98, 255);
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            let currentX = startX;
+            
+            headers.forEach((header, i) => {
+                doc.rect(currentX, tableY, colWidths[i], 10, 'F');
+                doc.text(header, currentX + colWidths[i]/2, tableY + 6, { align: 'center' });
+                currentX += colWidths[i];
+            });
+            
+            tableY += 10;
+            
+            // Draw table rows
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'normal');
+            
+            if (students.length > 0) {
+                students.forEach((student, index) => {
+                    const rowHeight = 8;
+                    
+                    // Set alternating row background
+                    if (index % 2 === 0) {
+                        doc.setFillColor(255, 255, 255);
+                    } else {
+                        doc.setFillColor(240, 240, 240);
+                    }
+                    
+                    // Draw row background
+                    doc.rect(startX, tableY, tableWidth, rowHeight, 'F');
+                    
+                    // Format the year with ordinal suffix
+                    const yearSuffix = getOrdinalSuffix(student.year);
+                    const yearFormatted = `${student.year}${yearSuffix} Year`;
+                    
+                    // Add row data
+                    currentX = startX;
+                    
+                    // S.No
+                    doc.rect(currentX, tableY, colWidths[0], rowHeight, 'S');
+                    doc.text(String(index + 1), currentX + colWidths[0]/2, tableY + rowHeight/2 + 2, { align: 'center' });
+                    currentX += colWidths[0];
+                    
+                    // Student ID
+                    doc.rect(currentX, tableY, colWidths[1], rowHeight, 'S');
+                    doc.text(student.student_id, currentX + 5, tableY + rowHeight/2 + 2, { align: 'left' });
+                    currentX += colWidths[1];
+                    
+                    // Class
+                    doc.rect(currentX, tableY, colWidths[2], rowHeight, 'S');
+                    doc.text(student.class.toUpperCase(), currentX + colWidths[2]/2, tableY + rowHeight/2 + 2, { align: 'center' });
+                    currentX += colWidths[2];
+                    
+                    // Year
+                    doc.rect(currentX, tableY, colWidths[3], rowHeight, 'S');
+                    doc.text(yearFormatted, currentX + colWidths[3]/2, tableY + rowHeight/2 + 2, { align: 'center' });
+                    currentX += colWidths[3];
+                    
+                    // Semester
+                    doc.rect(currentX, tableY, colWidths[4], rowHeight, 'S');
+                    doc.text(`Semester ${student.semester}`, currentX + colWidths[4]/2, tableY + rowHeight/2 + 2, { align: 'center' });
+                    
+                    tableY += rowHeight;
+                    
+                    // Add a new page if needed
+                    if (tableY > doc.internal.pageSize.getHeight() - 20 && index < students.length - 1) {
+                        doc.addPage();
+                        tableY = 20;
+                    }
+                });
+            } else {
+                // No students message
+                doc.setFillColor(255, 255, 255);
+                doc.rect(startX, tableY, tableWidth, 10, 'F');
+                doc.setFont('helvetica', 'italic');
+                doc.text('No students currently assigned to this room.', startX + tableWidth/2, tableY + 6, { align: 'center' });
+                tableY += 10;
+            }
+            
+            // Add footer note
+            tableY += 15;
+            if (tableY > doc.internal.pageSize.getHeight() - 20) {
+                doc.addPage();
+                tableY = 20;
+            }
+            
+            doc.setFont('helvetica', 'italic');
+            doc.setFontSize(9);
+            doc.text('This is an official document of KMCE Room Allocation System. Please keep for your records.', margin, tableY);
+            
+            // Output the PDF
+            doc.save(`room_${roomNumber}_allocation.pdf`);
+        }
+        
+        // Helper function to get ordinal suffix
+        function getOrdinalSuffix(number) {
+            const n = parseInt(number);
+            if (!Number.isInteger(n)) return '';
+            
+            if ([11, 12, 13].includes(n % 100)) {
+                return 'th';
+            }
+            
+            switch (n % 10) {
+                case 1: return 'st';
+                case 2: return 'nd';
+                case 3: return 'rd';
+                default: return 'th';
+            }
+        }
+
+        // Add event listener when the document is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('allotmentForm');
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                try {
+                    const formData = new FormData(form);
+                    const response = await fetch('student_entry.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const result = await response.json();
+                    if (result.success) {
+                        alert('Student room assignment saved successfully!');
+                        // Refresh capacity display
+                        fetchRoomCapacity(result.room_number);
+                        form.reset();
+                    } else {
+                        alert(result.message || 'Error assigning room');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while saving the assignment');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
